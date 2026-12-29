@@ -128,6 +128,7 @@ export async function POST(request) {
 
   revalidateTag(BLOG_POSTS_CACHE_TAG, { expire: 0 });
   revalidatePath("/blog");
+  revalidatePath("/sitemap.xml");
   revalidatePath(`/blog/${encodeURIComponent(slug)}`);
 
   const externalUrl = new URL(

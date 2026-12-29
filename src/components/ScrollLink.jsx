@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 const targetStorageKey = "liftplan-scroll-target";
 
@@ -28,7 +28,6 @@ export default function ScrollLink({
   onClick,
   ...props
 }) {
-  const pathname = usePathname();
   const router = useRouter();
 
   const handleClick = (event) => {
@@ -44,12 +43,13 @@ export default function ScrollLink({
       return;
     }
 
+    const pathname = window.location.pathname;
     event.preventDefault();
-    if (pathname === "/" && scrollToTarget(targetId)) return;
+    if (pathname === href && scrollToTarget(targetId)) return;
 
-    if (pathname !== "/") {
+    if (pathname !== href) {
       sessionStorage.setItem(targetStorageKey, targetId);
-      router.push("/", { scroll: false });
+      router.push(href, { scroll: false });
     }
   };
 

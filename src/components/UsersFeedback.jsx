@@ -1,35 +1,19 @@
 import { FaStar, FaUser } from "react-icons/fa";
 
-const reviews = [
-  {
-    name: "Jessica Miller",
-    text: "I love how simple and organized everything is. The step counter and personalized workouts keep me motivated to stay active throughout the day. Highly Recommended!",
-  },
-  {
-    name: "Michael Anderson",
-    text: "This app has completely changed the way I work out. The personalized plans make it easy to stay consistent, and I love tracking my progress every day.",
-    featured: true,
-  },
-  {
-    name: "Daniel Wilson",
-    text: "The muscle builder feature is fantastic! I can focus on specific muscle groups and follow structured workouts without having to plan everything myself.",
-  },
-];
-
-export default function UsersFeedback() {
+export default function UsersFeedback({ copy }) {
   return (
     <section id="reviews" className="w-full py-[50px] text-white">
       <div className="mycontainer text-center">
         <h2 className="text-[28px] font-black uppercase leading-[1.15] tracking-[-0.02em] sm:text-[34px] lg:text-[48px]">
-          Users Feedback<span className="text-[#AB0404]">.</span>
+          {copy.title}<span className="text-[#AB0404]">.</span>
         </h2>
         <p className="mx-auto mt-[14px] max-w-[900px] text-[16px] leading-[23px] text-white/70 sm:text-[18px] sm:leading-[27px] lg:mt-[16px] lg:text-[22px] lg:leading-[29px]">
-          See how workout planner is helping people reach their fitness goal.
+          {copy.description}
         </p>
       </div>
 
       <ul className="mycontainer grid grid-cols-1 items-start gap-[24px] pt-[32px] sm:grid-cols-2 md:grid-cols-2 lg:flex lg:gap-[30px] lg:pt-[48px]">
-        {reviews.map(({ name, text, featured }) => (
+        {copy.items.map(({ name, text, featured, rating }) => (
           <li
             key={name}
             className={`relative mx-auto w-full max-w-[440px] pr-[20px] pt-[70px] sm:last:col-span-2 sm:last:max-w-[calc(50%-12px)] lg:mx-0 lg:max-w-none lg:min-w-0 lg:last:max-w-none ${
@@ -87,10 +71,10 @@ export default function UsersFeedback() {
 
                 <div
                   className="absolute inset-x-0 top-[20px] flex justify-center gap-[6px]"
-                  aria-label="Rated 5 out of 5"
+                  aria-label={copy.ratingLabel.replace("{rating}", rating)}
                   role="img"
                 >
-                  {[1, 2, 3, 4, 5].map((star) => (
+                  {Array.from({ length: rating }, (_, star) => (
                     <FaStar
                       key={star}
                       className="h-[20px] w-[20px] text-[#FFCC00]"

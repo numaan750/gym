@@ -4,6 +4,20 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const targetStorageKey = "liftplan-scroll-target";
+const localizedHomePaths = [
+  "/us",
+  "/uk",
+  "/de",
+  "/fr",
+  "/ru",
+  "/cn",
+  "/br",
+  "/jp",
+  "/mx",
+  "/vn",
+  "/it",
+  "/sa",
+];
 
 function scrollToTarget(targetId) {
   if (targetId === "top") {
@@ -37,7 +51,12 @@ export default function HomeScrollManager() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (pathname !== "/" || window.location.hash) return;
+    if (
+      (pathname !== "/" && !localizedHomePaths.includes(pathname)) ||
+      window.location.hash
+    ) {
+      return;
+    }
 
     const targetId = sessionStorage.getItem(targetStorageKey);
     if (!targetId) return;

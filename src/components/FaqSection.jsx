@@ -4,35 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { FiChevronUp } from "react-icons/fi";
 
-const faqs = [
-  {
-    question: "What is Workout Planner?",
-    answer:
-      "Workout Planner is an all-in-one fitness app designed to make your fitness journey smarter, easier, and more personalized. It helps you create customized workout plans based on your fitness goals, experience level, and daily routine. With powerful features like Muscle Builder, Step Counter, and BMI Calculator, you can build strength, monitor your daily physical activity, and better understand your body.",
-  },
-  {
-    question: "Is Workout Planner suitable for beginners?",
-    answer:
-      "Yes. You can choose your experience level and get a plan that matches it, then increase the intensity as you get stronger.",
-  },
-  {
-    question: "Can I use the app for home workouts?",
-    answer:
-      "Yes. You can follow bodyweight exercises at home without any gym equipment.",
-  },
-  {
-    question: "How does the step counter work?",
-    answer:
-      "The step counter tracks your daily steps and shows your walking distance and estimated calories burned.",
-  },
-  {
-    question: "Can I use Workout Planner to lose weight?",
-    answer:
-      "Workout Planner can support your weight loss goal with workout plans and activity tracking. Results also depend on your diet, sleep and consistency.",
-  },
-];
-
-export default function FaqSection() {
+export default function FaqSection({ copy }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFaq = (index) => {
@@ -46,17 +18,16 @@ export default function FaqSection() {
     >
       <div className="mycontainer text-center">
         <h2 className="text-[28px] font-black uppercase leading-[1.15] tracking-[-0.02em] sm:text-[34px] lg:text-[48px]">
-          Frequently Asked Questions<span className="text-[#AB0404]">.</span>
+          {copy.title}<span className="text-[#AB0404]">.</span>
         </h2>
         <p className="mx-auto mt-[14px] max-w-[1100px] text-[16px] leading-[23px] text-white/70 sm:text-[18px] sm:leading-[27px] lg:mt-[16px] lg:text-[22px] lg:leading-[29px]">
-          Have questions about Workout Planner? Find everything you need to know
-          about our features, workout plans, and fitness tools.
+          {copy.description}
         </p>
       </div>
 
       <div className="mycontainer flex flex-col items-center gap-[32px] pt-[24px] lg:flex-row lg:items-center lg:pt-[48px] xl:gap-[60px]">
         <ul className="flex w-full flex-col gap-[14px] lg:min-w-0 lg:flex-[631]">
-          {faqs.map(({ question, answer }, index) => {
+          {copy.items.map(({ question, answer }, index) => {
             const isOpen = openIndex === index;
 
             return (
@@ -105,7 +76,7 @@ export default function FaqSection() {
         <div className="w-full max-w-[508px] lg:min-w-0 lg:flex-[508]">
           <Image
             src="/home-images/FREQUENTLY-ASKED-QUESTIONS.png"
-            alt="Athlete doing dumbbell curls"
+            alt={copy.imageAlt}
             width={862}
             height={963}
             sizes="(min-width: 1024px) 45vw, 90vw"

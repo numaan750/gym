@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FaApple } from "react-icons/fa";
 import BlogCard from "./BlogCard";
 import BlogFaqAccordion from "./BlogFaqAccordion";
-import { extractBlogFaqs } from "@/lib/blogs";
+import { articleImageSizes, extractBlogFaqs } from "@/lib/blogs";
 
 function wrapTables(html) {
   return html
@@ -61,10 +61,9 @@ export default function BlogPost({ post, relatedPosts }) {
                 alt={post.imageAlt || post.title}
                 width={post.imageWidth || 1200}
                 height={post.imageHeight || 675}
-                unoptimized
-                sizes="(max-width: 1024px) 90vw, 900px"
+                sizes={articleImageSizes}
                 className="mt-7 aspect-[16/9] w-full rounded-[20px] border border-white/10 object-cover"
-                priority
+                preload
               />
             )}
 

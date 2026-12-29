@@ -7,7 +7,6 @@ export default function BlogCard({ post }) {
     <article className="h-full overflow-hidden rounded-[20px] border border-white/10 bg-[#111111] shadow-[0_12px_35px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-1 hover:border-[#AB0404]/70 hover:shadow-[0_18px_40px_rgba(171,4,4,0.12)]">
       <Link
         href={`/blog/${encodeURIComponent(post.slug)}`}
-        scroll={false}
         className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF6868]"
       >
         <div className="p-4">
@@ -17,7 +16,6 @@ export default function BlogCard({ post }) {
               alt={post.imageAlt || post.title}
               width={post.imageWidth || 1200}
               height={post.imageHeight || 675}
-              unoptimized
               sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 30vw"
               className="aspect-[16/9] w-full rounded-[14px] object-cover"
             />

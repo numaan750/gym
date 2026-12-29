@@ -1,44 +1,19 @@
 import Image from "next/image";
 
-const features = [
-  {
-    title: "Personalized Plans",
-    text: "Get customized workout plans tailored to your fitness goals, experience level, and lifestyle. Train at your own pace and stay consistent.",
-    image: "/home-images/PERSONALIZED-PLANS.png",
-  },
-  {
-    title: "Muscle Builder",
-    text: "Discover targeted strength-training exercises and muscle-building routines designed to help you grow stronger and improve your performance.",
-    image: "/home-images/STEP-COUNTER.png",
-  },
-  {
-    title: "Step Counter",
-    text: "Track your daily steps, walking distance, and estimated calories burned. Stay active and build healthier habits every day to achieve your goal faster.",
-    image: "/home-images/BMI-CALCULATOR.png",
-  },
-  {
-    title: "BMI Calculator",
-    text: "Calculate your Body Mass Index using your height and weight to better understand your weight category and set informed fitness goals.",
-    image: "/home-images/MUSCLE-BUILDER.png",
-  },
-];
-
-export default function FitnessFeatures() {
+export default function FitnessFeatures({ copy }) {
   return (
     <section id="features" className="w-full py-[50px] text-white bg-[#111111]">
       <div className="mycontainer text-center">
         <h2 className="text-[28px] font-black uppercase leading-[1.15] tracking-[-0.02em] sm:text-[34px] lg:text-[48px]">
-          Explore Fitness Features<span className="text-[#AB0404]">.</span>
+          {copy.title}<span className="text-[#AB0404]">.</span>
         </h2>
         <p className="mx-auto mt-[14px] max-w-[900px] text-[16px] leading-[23px] text-white/70 sm:text-[18px] sm:leading-[27px] lg:mt-[16px] lg:text-[22px] lg:leading-[29px]">
-          Unlock powerful fitness tools, personalized workout plans, guided
-          exercises, and advanced progress tracking to achieve your fitness
-          goals with confidence.
+          {copy.description}
         </p>
       </div>
 
       <ul className="mycontainer flex flex-col gap-[24px] min-[43.75rem]:gap-[52px] pt-[28px] lg:pt-[48px]">
-        {features.map(({ title, text, image }, index) => {
+        {copy.items.map(({ title, text, image, alt }, index) => {
           const isReverse = index % 2 === 1;
 
           // the line comes down from the image of the previous row
@@ -69,7 +44,7 @@ export default function FitnessFeatures() {
 
               <Image
                 src={image}
-                alt={title}
+                alt={alt}
                 width={556}
                 height={556}
                 sizes="(min-width: 1280px) 278px, 240px"

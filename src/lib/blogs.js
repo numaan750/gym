@@ -1,7 +1,26 @@
 import sanitizeHtml from "sanitize-html";
+import { getImageProps } from "next/image";
 import { cacheLife, cacheTag } from "next/cache";
 
 export const BLOG_POSTS_CACHE_TAG = "liftplan-blog-posts";
+export const articleImageSizes =
+  "(min-width: 1600px) 1072px, (min-width: 1280px) calc(90vw - 368px), (min-width: 1024px) calc(90vw - 352px), 90vw";
+
+function optimizeArticleImage(tagName, attribs) {
+  const { src, alt = "" } = attribs;
+  delete attribs.srcset;
+  delete attribs.sizes;
+  if (src?.startsWith("https://media.rankonpilot.com/")) {
+    // Keep the CMS dimensions and let the article CSS control the layout.
+    const { props } = getImageProps({ src, alt, fill: true, sizes: articleImageSizes });
+    attribs.src = props.src;
+    if (props.srcSet) attribs.srcset = props.srcSet;
+    if (props.sizes) attribs.sizes = props.sizes;
+  }
+  attribs.loading = "lazy";
+  attribs.decoding = "async";
+  return { tagName, attribs };
+}
 
 function text(value, fallback = "") {
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
@@ -64,10 +83,11 @@ export function sanitizeBlogHtml(value) {
       "article",
       "aside",
     ],
+    transformTags: { img: optimizeArticleImage },
     allowedAttributes: {
       "*": ["class", "id", "data-video-id", "data-upload-date", "data-section", "data-source-label"],
       a: ["href", "title", "target", "rel"],
-      img: ["src", "alt", "title", "width", "height", "loading", "decoding"],
+      img: ["src", "srcset", "sizes", "alt", "title", "width", "height", "loading", "decoding"],
       iframe: [
         "src",
         "title",
@@ -324,85 +344,21 @@ export async function getBlogPostPageData(slug) {
   cacheTag(BLOG_POSTS_CACHE_TAG, `liftplan-blog-post-${slug}`);
   cacheLife("hours");
 
-  const apiUrl = text(process.env.RANKONPILOT_API_URL);
-  const endpoint = text(process.env.RANKONPILOT_BLOG_ENDPOINT);
-  const apiKey = text(process.env.RANKONPILOT_API_KEY);
-  const websiteUrl = text(process.env.RANKONPILOT_WEBSITE_URL);
-
-  if (!apiUrl || !endpoint || !apiKey || !websiteUrl) {
-    throw new Error("RankOnPilot blog configuration is incomplete.");
-  }
-
-  const endpointUrl = new URL(endpoint.replace(/^\/+/, ""), new URL(apiUrl));
-  endpointUrl.searchParams.set("websiteUrl", websiteUrl);
-  endpointUrl.searchParams.set("slug", slug);
-  endpointUrl.searchParams.set("limit", "1");
-
-  const response = await fetch(endpointUrl, {
-    headers: {
-      "x-api-key": apiKey,
-      Accept: "application/json",
-    },
-    next: {
-      revalidate: 3600,
-      tags: [BLOG_POSTS_CACHE_TAG, `liftplan-blog-post-${slug}`],
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`RankOnPilot API returned ${response.status}.`);
-  }
-
-  const payload = await response.json();
-  const rawPosts = Array.isArray(payload?.data)
-    ? payload.data
-    : Array.isArray(payload?.posts)
-      ? payload.posts
-      : [];
-  const post = rawPosts
-    .map(normalizePost)
-    .find((item) => item?.slug === slug);
-
+  const posts = await getBlogPosts();
+  const post = posts.find((item) => item.slug === slug);
   if (!post) return null;
 
-  let relatedPosts = [];
-  try {
-    const relatedUrl = new URL(endpoint.replace(/^\/+/, ""), new URL(apiUrl));
-    relatedUrl.searchParams.set("websiteUrl", websiteUrl);
-    relatedUrl.searchParams.set("limit", "6");
-    relatedUrl.searchParams.set("page", "1");
-
-    const relatedResponse = await fetch(relatedUrl, {
-      headers: {
-        "x-api-key": apiKey,
-        Accept: "application/json",
-      },
-    });
-
-    if (!relatedResponse.ok) {
-      throw new Error(`RankOnPilot related posts returned ${relatedResponse.status}.`);
-    }
-
-    const relatedPayload = await relatedResponse.json();
-    const relatedRawPosts = Array.isArray(relatedPayload?.data)
-      ? relatedPayload.data
-      : [];
-    relatedPosts = relatedRawPosts
-      .map(normalizePost)
-      .filter(Boolean)
-      .filter((item) => item.slug !== post.slug)
-      .sort((first, second) => {
-        const firstMatch =
-          first.category.toLowerCase() === post.category.toLowerCase() ? 1 : 0;
-        const secondMatch =
-          second.category.toLowerCase() === post.category.toLowerCase() ? 1 : 0;
-        return secondMatch - firstMatch;
-      })
-      .slice(0, 6)
-      .map(getBlogPostSummary);
-  } catch (error) {
-    console.error("Could not load related blog posts:", error);
-  }
+  const relatedPosts = posts
+    .slice(0, 6)
+    .filter((item) => item.slug !== post.slug)
+    .sort((first, second) => {
+      const firstMatch =
+        first.category.toLowerCase() === post.category.toLowerCase() ? 1 : 0;
+      const secondMatch =
+        second.category.toLowerCase() === post.category.toLowerCase() ? 1 : 0;
+      return secondMatch - firstMatch;
+    })
+    .map(getBlogPostSummary);
 
   return { post, relatedPosts };
 }
