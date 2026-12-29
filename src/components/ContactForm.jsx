@@ -170,7 +170,7 @@ export default function ContactForm({ copy }) {
                   autoComplete="given-name"
                   maxLength={80}
                   required
-                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
                 />
               </div>
 
@@ -191,7 +191,7 @@ export default function ContactForm({ copy }) {
                   autoComplete="family-name"
                   maxLength={80}
                   required
-                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
                 />
               </div>
             </div>
@@ -213,7 +213,7 @@ export default function ContactForm({ copy }) {
                 autoComplete="email"
                 maxLength={254}
                 required
-                className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
               />
             </div>
 
@@ -234,7 +234,7 @@ export default function ContactForm({ copy }) {
                   placeholder={copy.subjectPlaceholder}
                   maxLength={150}
                   required
-                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
                 />
               </div>
 
@@ -255,7 +255,7 @@ export default function ContactForm({ copy }) {
                   autoComplete="tel"
                   maxLength={40}
                   required
-                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                  className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
                 />
               </div>
             </div>
@@ -276,7 +276,7 @@ export default function ContactForm({ copy }) {
                 placeholder={copy.messagePlaceholder}
                 maxLength={3000}
                 required
-                className="w-full resize-none rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 py-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                className="w-full resize-none rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 py-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
               />
             </div>
 
@@ -323,7 +323,7 @@ export default function ContactForm({ copy }) {
                     maxLength={6}
                     pattern="[A-Za-z0-9]{6}"
                     required
-                    className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-[14px] text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
+                    className="h-[49px] w-full rounded-[11px] border border-white/25 bg-[#0D0D0D] px-4 text-base text-white outline-none transition placeholder:text-white/55 focus:border-[#AB0404]"
                   />
                 </div>
                 <button
