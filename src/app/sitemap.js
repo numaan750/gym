@@ -1,8 +1,10 @@
 import { getBlogPosts } from "@/lib/blogs";
-import { getHomePath, siteUrl } from "@/lib/home-seo";
+import { getHomePath } from "@/lib/home-seo";
 import { localeCodes } from "@/lib/home-translations";
+import { getRequestSiteUrl } from "@/lib/request-site-url";
 
 export default async function sitemap() {
+  const siteUrl = await getRequestSiteUrl();
   const paths = [
     ...localeCodes.map(getHomePath),
     "/blog",
